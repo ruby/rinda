@@ -90,8 +90,7 @@ module Rinda
     # Returns an expiry Time based on +sec+ which can be one of:
     # Numeric:: +sec+ seconds into the future
     # +true+::  the expiry time is the start of 1970 (i.e. expired)
-    # +nil+::   it is  Tue Jan 19 03:14:07 GMT Standard Time 2038 (i.e. when
-    #           UNIX clocks will die)
+    # +nil+::   the expiry time is the far future (i.e. never expires)
 
     def make_expires(sec=nil)
       case sec
@@ -100,7 +99,7 @@ module Rinda
       when true
         Time.at(1)
       when nil
-        Time.at(2**31-1)
+        Time.at(2**63-1)
       end
     end
 
