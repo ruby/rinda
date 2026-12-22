@@ -20,6 +20,19 @@ Or install it yourself as:
 
     $ gem install rinda
 
+## Security
+
+Rinda is built on dRuby. As dRuby allows remote clients to invoke
+arbitrary methods, you must use Rinda only on a trusted network where
+all hosts and users that can connect to it are trusted. Don't expose
+Rinda to an untrusted network such as the Internet.
+
+`Rinda::RingServer` and `Rinda::RingFinger` use UDP broadcast and
+multicast to find tuple spaces. `Rinda::RingServer` deserializes any
+received UDP packet with `Marshal.load` and writes the result to its
+tuple space. `Rinda::RingFinger` uses any tuple space that replies to
+it. So they are also safe only on a trusted network.
+
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake test` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
