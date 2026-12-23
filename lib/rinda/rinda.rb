@@ -18,7 +18,7 @@ require 'drb/drb'
 
 module Rinda
 
-  VERSION = "0.2.1"
+  VERSION = "0.2.2"
 
   ##
   # Rinda error base class
